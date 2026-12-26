@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Section 7.8: the same course as XML  -->
+<course id="1" slug="java-from-zero">
+  <title>Java from Zero</title>
+  <level>BEGINNER</level>
+  <price>0.00</price>
+  <lessons>
+    <lesson position="0" minutes="12">Welcome to Java</lesson>
+    <lesson position="1" minutes="20">Your first program</lesson>
+  </lessons>
+</course>

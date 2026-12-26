@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- A marks form (Section 7.7):
+     labels, number inputs, no inline onclick, addEventListener, textContent. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marks</title>
+  <script type="module">
+    const form = document.querySelector("#marks");
+    const output = document.querySelector("#total");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const marks = [form.mark1, form.mark2, form.mark3].map((input) => Number(input.value));
+      const total = marks.reduce((a, b) => a + b, 0);
+      const average = total / marks.length;
+      output.textContent = `Total ${total} · average ${average.toFixed(1)} · ${average >= 50 ? "PASS" : "FAIL"}`;
+    });
+  </script>
+</head>
+<body>
+  <form id="marks">
+    <label>Mark 1 <input name="mark1" type="number" min="0" max="100" required></label>
+    <label>Mark 2 <input name="mark2" type="number" min="0" max="100" required></label>
+    <label>Mark 3 <input name="mark3" type="number" min="0" max="100" required></label>
+    <button type="submit">Calculate</button>
+  </form>
+  <output id="total"></output>
+</body>
+</html>

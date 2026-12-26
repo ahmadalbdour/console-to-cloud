@@ -1,0 +1,17 @@
+SELECT title, level, price FROM courses WHERE status = 'PUBLISHED' ORDER BY price DESC;
+SELECT title FROM courses WHERE title LIKE '%Java%';
+SELECT full_name, email FROM users WHERE role = 'STUDENT' ORDER BY full_name LIMIT 1;
+SELECT DISTINCT level FROM courses;
+INSERT INTO users (full_name, email, role) VALUES ('Sara Again', 'sara@example.com', 'STUDENT');
+INSERT INTO users (full_name, email, role) VALUES ('Boss', 'boss@example.com', 'BOSS');
+INSERT INTO courses (title, slug, summary, level, instructor_id, status) VALUES ('Ghost', 'ghost', 'x', 'BEGINNER', 99, 'DRAFT');
+INSERT INTO users (email, role) VALUES ('noname@example.com', 'STUDENT');
+SELECT c.title, u.full_name AS instructor FROM courses c JOIN users u ON u.id = c.instructor_id ORDER BY c.id;
+SELECT u.full_name AS student, c.title AS course, e.status FROM enrollments e JOIN users u ON u.id = e.student_id JOIN courses c ON c.id = e.course_id ORDER BY u.full_name, c.title;
+SELECT c.title, COUNT(e.id) AS students FROM courses c LEFT JOIN enrollments e ON e.course_id = c.id GROUP BY c.id, c.title ORDER BY students DESC, c.title;
+SELECT c.title, COUNT(e.id) AS students FROM courses c JOIN enrollments e ON e.course_id = c.id GROUP BY c.id, c.title ORDER BY c.title;
+SELECT c.title, COUNT(l.id) AS lessons, SUM(l.duration_minutes) AS minutes FROM courses c JOIN lessons l ON l.course_id = c.id GROUP BY c.id, c.title HAVING SUM(l.duration_minutes) >= 100 ORDER BY minutes DESC;
+SELECT c.title, ROUND(AVG(r.stars), 1) AS avg_stars, COUNT(*) AS ratings FROM course_ratings r JOIN courses c ON c.id = r.course_id GROUP BY c.id, c.title;
+SELECT title FROM courses WHERE id NOT IN (SELECT course_id FROM enrollments);
+SELECT c.title AS course, p.title AS requires FROM course_prerequisites cp JOIN courses c ON c.id = cp.course_id JOIN courses p ON p.id = cp.required_course_id;
+SELECT level, COUNT(*) AS courses, MIN(price) AS cheapest, MAX(price) AS most_expensive FROM courses GROUP BY level;

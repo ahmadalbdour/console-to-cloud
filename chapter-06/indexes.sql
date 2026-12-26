@@ -1,0 +1,11 @@
+SET SESSION cte_max_recursion_depth = 400000;
+CREATE TABLE lesson_views (id BIGINT AUTO_INCREMENT PRIMARY KEY, student_email VARCHAR(120) NOT NULL, lesson_id BIGINT NOT NULL, viewed_at TIMESTAMP NOT NULL);
+INSERT INTO lesson_views (student_email, lesson_id, viewed_at) WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 300000) SELECT CONCAT('student', i MOD 50000, '@example.com'), 1 + i MOD 13, TIMESTAMP('2026-01-01') + INTERVAL i MINUTE FROM n;
+SELECT COUNT(*) FROM lesson_views WHERE student_email = 'student4242@example.com';
+EXPLAIN SELECT * FROM lesson_views WHERE student_email = 'student4242@example.com';
+CREATE INDEX ix_views_email ON lesson_views (student_email);
+SELECT COUNT(*) FROM lesson_views WHERE student_email = 'student4242@example.com';
+EXPLAIN SELECT * FROM lesson_views WHERE student_email = 'student4242@example.com';
+EXPLAIN SELECT * FROM lesson_views WHERE student_email LIKE '%4242@example.com';
+EXPLAIN SELECT * FROM enrollments WHERE course_id = 2;
+DROP TABLE lesson_views;
