@@ -54,13 +54,13 @@ public class L311_Graphs {
     }
 
     public static void main(String[] args) {
-        addEdge("Amman", "Zarqa"); addEdge("Amman", "Salt"); addEdge("Amman", "Madaba");
-        addEdge("Zarqa", "Mafraq"); addEdge("Salt", "Irbid"); addEdge("Mafraq", "Irbid");
-        addEdge("Madaba", "Karak"); addEdge("Karak", "Aqaba");
-        System.out.println(shortestPath("Amman", "Irbid"));
-        System.out.println(shortestPath("Zarqa", "Aqaba"));
+        addEdge("Derby", "Lincoln"); addEdge("Derby", "Stoke"); addEdge("Derby", "Oxford");
+        addEdge("Lincoln", "York"); addEdge("Stoke", "Leeds"); addEdge("York", "Leeds");
+        addEdge("Oxford", "Newbury"); addEdge("Newbury", "Brighton");
+        System.out.println(shortestPath("Derby", "Leeds"));
+        System.out.println(shortestPath("Lincoln", "Brighton"));
         List<String> order = new ArrayList<>();
-        dfs("Amman", new HashSet<>(), order);
+        dfs("Derby", new HashSet<>(), order);
         System.out.println(order);
         char[][] grid = {
                 "11000".toCharArray(),
